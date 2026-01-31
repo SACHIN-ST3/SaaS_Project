@@ -14,4 +14,9 @@ app.use("/api/auth", authRoutes);
 app.listen(3001, () => {
   console.log("Backend running on 3001");
 });
+const authMiddleware = require("./middleware/authMiddleware");
+
+app.get("/api/dashboard", authMiddleware, (req, res) => {
+  res.json({ message: "Welcome to protected dashboard" });
+});
 
